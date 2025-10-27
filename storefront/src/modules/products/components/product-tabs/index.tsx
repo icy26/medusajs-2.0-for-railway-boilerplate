@@ -4,6 +4,8 @@ import Back from "@modules/common/icons/back"
 import FastDelivery from "@modules/common/icons/fast-delivery"
 import Refresh from "@modules/common/icons/refresh"
 
+import ProductReviews from "@modules/products/components/product-reviews"
+
 import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
 
@@ -18,9 +20,14 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
       component: <ProductInfoTab product={product} />,
     },
     {
+      label: "Reviews",
+      component: <ProductReviews productId={product.id} />,
+    },
+    {
       label: "Shipping & Returns",
       component: <ShippingInfoTab />,
     },
+
   ]
 
   return (
@@ -44,6 +51,12 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
   return (
     <div className="text-small-regular py-8">
+      {product.description && (
+        <div className="mb-6">
+          <span className="font-semibold">Description</span>
+          <p className="text-ui-fg-base leading-relaxed">{product.description}</p>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-x-8">
         <div className="flex flex-col gap-y-4">
           <div>
